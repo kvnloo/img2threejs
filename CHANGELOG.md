@@ -137,6 +137,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Validate each interior artifact's owner route and owned object IDs against its verified child descriptor before terminal review.
 - Add a `--complete-child` entry point that revalidates the saved route and terminal gates without rerouting or a new model call.
 
+- Prevent non-`generic` workflows from bypassing a domain gate by omitting the
+  review report when recording `action=continue`. The review CLI discovers local
+  workflow state or accepts `--state`, preserves stateless legacy calls, and rejects
+  absent/null reports without changing the spec.
+
 **The Character Split — targets v2.1.** The base `character` domain joins
 `plugin-character`, so the base names no domain and the v2.0 plugin split closes.
 
